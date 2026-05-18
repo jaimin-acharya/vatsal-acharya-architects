@@ -1,26 +1,307 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ─── Design Tokens (Tailwind v4 @theme) ─── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Color System — from Stitch design system */
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1c1b1b;
+  --color-on-primary-container: #858383;
+
+  --color-secondary: #0D0D0D;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fbdba7;
+
+  --color-tertiary: #6E6A63;
+
+  --color-surface: #fbf9f5;
+  --color-surface-dim: #dbdad6;
+  --color-surface-bright: #fbf9f5;
+  --color-surface-container: #efeeea;
+  --color-surface-container-low: #f5f3ef;
+  --color-surface-container-high: #eae8e4;
+  --color-surface-container-highest: #e4e2de;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-variant: #e4e2de;
+
+  --color-on-surface: #1b1c1a;
+  --color-on-surface-variant: #444748;
+  --color-on-background: #1b1c1a;
+  --color-background: #fbf9f5;
+
+  --color-outline: #747878;
+  --color-outline-variant: #c4c7c7;
+
+  --color-inverse-surface: #30312e;
+  --color-inverse-on-surface: #f2f0ec;
+  --color-inverse-primary: #c8c6c5;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+
+  --color-deep-bg: #0D0D0D;
+  --color-accent: #B79B6C;
+
+  /* Fonts */
+  --font-headline: "EB Garamond", "Georgia", serif;
+  --font-body: "Manrope", "Helvetica Neue", sans-serif;
+
+  /* Spacing */
+  --spacing-base: 8px;
+  --spacing-content-gap: 24px;
+  --spacing-gutter: 32px;
+  --spacing-section-gap: 160px;
+  --spacing-margin-mobile: 20px;
+  --spacing-margin-desktop: 80px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base Styles ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: var(--color-secondary);
+  color: white;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography Classes ─── */
+.text-display-lg {
+  font-family: var(--font-headline);
+  font-size: 84px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-display-lg-mobile {
+  font-family: var(--font-headline);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.text-headline-lg {
+  font-family: var(--font-headline);
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.text-headline-lg-mobile {
+  font-family: var(--font-headline);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.text-headline-md {
+  font-family: var(--font-headline);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.text-body-lg {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.text-body-md {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.text-label-caps {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ─── Custom Underline Link ─── */
+.custom-underline {
+  position: relative;
+  padding-bottom: 4px;
+  text-decoration: none;
+}
+
+.custom-underline::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom right;
+  transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+  transform: scaleX(1);
+}
+
+.custom-underline:hover::after {
+  transform-origin: bottom left;
+  transform: scaleX(0);
+}
+
+/* ─── Gold Fill Button ─── */
+.gold-fill-btn {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: color 0.4s, border-color 0.4s;
+}
+
+.gold-fill-btn::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background-color: #0D0D0D;
+  z-index: -1;
+  transition: height 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.gold-fill-btn:hover::before {
+  height: 100%;
+}
+
+.gold-fill-btn:hover {
+  color: white;
+  border-color: #B79B6C;
+}
+
+/* ─── Scroll Progress Bar ─── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #B79B6C, #d4b88a);
+  z-index: 9999;
+  transform-origin: left;
+}
+
+/* ─── Loading Screen ─── */
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* ─── Image Container — cinematic framing ─── */
+.cinematic-image {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.cinematic-image img {
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.cinematic-image:hover img {
+  transform: scale(1.05);
+}
+
+/* ─── Form Input ─── */
+.form-input-minimal {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-outline-variant);
+  padding: 8px 0;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-on-surface);
+  transition: border-color 0.3s;
+}
+
+.form-input-minimal:focus {
+  border-bottom-color: var(--color-secondary);
+}
+
+.form-input-minimal::placeholder {
+  color: var(--color-outline);
+}
+
+/* ─── Section Reveal Animation ─── */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Mobile Menu ─── */
+.mobile-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.97);
+  backdrop-filter: blur(20px);
+}
+
+/* ─── Responsive helpers ─── */
+@media (max-width: 768px) {
+  .text-display-lg {
+    font-size: 48px;
+    letter-spacing: -0.01em;
+  }
+
+  .text-headline-lg {
+    font-size: 32px;
+  }
+
+  .text-headline-md {
+    font-size: 24px;
+  }
+
+  .spacing-section-gap {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+}
+
+/* ─── Scrollbar Hide ─── */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
