@@ -43,16 +43,36 @@ export default function About() {
           initial={{ opacity: 0, x: -60 }}
           animate={isInView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="md:col-span-6 relative group overflow-hidden border border-primary/5"
+          className="
+    md:col-span-6
+    relative
+    group
+    overflow-hidden
+    border border-primary/10
+    shadow-xl
+    bg-black/5
+  "
         >
           <Image
             src="/projects/about-detail.jpg"
             alt="Architectural Detail — intersection of raw concrete and warm oak paneling"
             width={800}
             height={1000}
-            className="w-full aspect-[4/5] object-cover transition-transform duration-1000 group-hover:scale-110"
-            quality={85}
+            quality={90}
+            priority
+            className="
+      w-full
+      aspect-[4/5]
+      object-cover
+      transition-transform
+      duration-1000
+      ease-out
+      group-hover:scale-105
+    "
           />
+
+          {/* Optional gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
         </motion.div>
 
         {/* Text */}

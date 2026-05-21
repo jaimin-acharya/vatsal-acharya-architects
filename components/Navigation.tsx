@@ -35,13 +35,27 @@ export default function Navigation() {
       <motion.header
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-1/2 -translate-x-1/2 z-50 flex justify-between items-center py-2 backdrop-blur-md max-w-7xl mx-auto mt-6 rounded-lg border shadow-lg px-8 transition-all duration-500 ${
-          isScrolled
+        transition={{
+          duration: 0.8,
+          delay: 0.2,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        className={`
+    fixed top-4 left-1/2 -translate-x-1/2 z-50
+    w-[calc(100%-32px)] sm:w-[calc(100%-48px)] lg:w-[calc(100%-64px)]
+    max-w-7xl
+    px-4 sm:px-6 lg:px-8
+    py-3
+    flex items-center justify-between
+    rounded-sm
+    border
+    backdrop-blur-xl
+    transition-all duration-500
+    ${isScrolled
             ? "bg-black/95 border-white/10 shadow-2xl"
-            : "bg-black/90 border-white/20 shadow-lg"
-        }`}
-        style={{ width: "calc(100% - 40px)" }}
+            : "bg-black/85 border-white/20 shadow-lg"
+          }
+  `}
       >
         <Link
           href="/"

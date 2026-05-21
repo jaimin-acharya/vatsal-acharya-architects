@@ -27,20 +27,22 @@ export default function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative h-screen w-full flex flex-col justify-center items-center overflow-hidden"
+      className="relative h-screen mx-auto w-full flex flex-col justify-center items-center overflow-hidden"
       id="hero"
     >
       {/* Background Image with Parallax */}
-      <div ref={imageRef} className="absolute inset-0 z-0 scale-110">
+      <div
+        ref={imageRef}
+        className="absolute inset-0 z-0 overflow-hidden"
+      >
         <Image
           src="/project/hero-bg.jpeg"
           alt="Minimalist Architectural Hero — A cinematic shot of a modern concrete villa at dusk"
           fill
           priority
-          unoptimized
-          className="object-cover brightness-75"
-          sizes="100vw"
           quality={100}
+          sizes="100vw"
+          className="object-cover object-center brightness-75 scale-110"
         />
       </div>
 
